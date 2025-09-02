@@ -1,0 +1,109 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#7cdb8a;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  padding:24px;
+  background: linear-gradient(180deg,#07101a 0%, #0b1b2a 100%);
+  color:#e6eef6;
+  min-height:100vh;
+}
+
+.app{
+  max-width:840px;
+  margin:0 auto;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:18px;
+}
+.header h1{margin:0;font-size:28px}
+.header small{color:var(--muted)}
+
+.todo-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border-radius:12px;
+  padding:16px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.todo-input{display:flex;gap:8px;margin-bottom:12px}
+.todo-input input{
+  flex:1;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color:inherit;
+}
+.btn{
+  padding:8px 12px;
+  border-radius:8px;
+  border: none;
+  background:linear-gradient(180deg,#24b47a,#188f5f);
+  color:white;
+  cursor:pointer;
+}
+.btn.ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--muted);
+}
+
+.controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.filters button{
+  background:transparent;border:none;color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;
+}
+.filters button.active{
+  color:white;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.todo-list{list-style:none;margin:0;padding:0;display:block}
+.todo-item{
+  display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;margin-bottom:8px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.03));
+  border:1px solid rgba(255,255,255,0.02);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.todo-item.dragging{opacity:0.6;transform:scale(0.995)}
+.todo-item .left{width:28px;display:flex;justify-content:center}
+.todo-item input[type="checkbox"]{width:18px;height:18px}
+.todo-item .content{flex:1;cursor:text}
+.todo-item .content input{width:100%;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.todo-item .content span.done{opacity:0.5;text-decoration:line-through}
+.actions .btn{padding:6px 8px;font-size:13px}
+
+.footer{display:flex;justify-content:space-between;padding-top:8px;color:var(--muted);font-size:13px}
+
+.meta{margin-top:18px;display:flex;gap:12px;justify-content:center}
+.stats.card{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:8px;color:var(--muted)}
+
+/* transitions */
+.list-enter-from, .list-leave-to{
+  opacity:0; transform: translateY(-6px) scale(0.995);
+}
+.list-enter-active, .list-leave-active{
+  transition: all 240ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* subtle reorder animation using transform on move */
+.list-move {
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* small responsive */
+@media (max-width:520px){
+  .todo-card{padding:12px}
+  .header h1{font-size:22px}
+}
